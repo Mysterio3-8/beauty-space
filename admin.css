@@ -1,0 +1,242 @@
+/* палитра — общие токены с сайтом */
+:root{--burg:#6d2f40;--ink:#302127;--milk:#fff9f8;--rose:#e7b8c4;--rose-soft:#f1d5db;--line:#ead9dd;--muted:#6f5a61;--muted-deep:#68545b;--link:#8a5866;--dark:#5f4a51}
+/* клавиатурный фокус виден на всех интерактивных элементах админки */
+:focus-visible{outline:2px solid var(--burg);outline-offset:3px}
+*{box-sizing:border-box}body{margin:0;background:#fff9f8;color:#302127;font-family:Manrope,system-ui,sans-serif}header{min-height:74px;border-bottom:1px solid #ead9dd;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 max(18px,calc((100% - 1120px)/2));position:sticky;top:0;z-index:10}header div{display:flex;align-items:center;gap:10px}header strong{font-size:13px;letter-spacing:.1em}header small{font-size:10px;color:#6f5a61;margin-left:5px}.mark{width:36px;height:36px;border:1px solid #6d2f40;border-radius:50%;display:grid;place-items:center;font-size:9px;color:#6d2f40}header a{font-size:12px;font-weight:700;color:#6d2f40}.wrap{width:min(1120px,calc(100% - 28px));margin:auto;padding:46px 0 80px}.intro{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:34px}.intro p,.panel small{font-size:10px;letter-spacing:.14em;color:#8a5866;font-weight:800}.intro h1{font:500 clamp(42px,7vw,72px)/.98 'Playfair Display',Georgia,serif;margin:8px 0 16px;letter-spacing:-.03em}.intro span{color:#68545b;font-size:13px;max-width:520px;display:block;line-height:1.7}.danger{background:transparent;border:1px solid #ead9dd;color:#8d4052;border-radius:999px;padding:11px 15px;cursor:pointer}.panel{background:#fff;border:1px solid #ead9dd;border-radius:24px;padding:26px;margin-top:16px}.panel-head{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:22px}.panel h2{font:500 30px 'Playfair Display',Georgia,serif;margin:6px 0 0}.save,.add{border:0;background:#6d2f40;color:#fff;padding:11px 16px;border-radius:999px;font-weight:700;cursor:pointer}.add{background:#f1d5db;color:#6d2f40}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#68545b;text-transform:uppercase;font-weight:700}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #ead9dd;border-radius:12px;background:#fff;font:inherit;color:#302127}.field textarea{min-height:88px;resize:vertical}.cards{display:grid;gap:12px}.card{border:1px solid #ead9dd;border-radius:17px;padding:17px;background:#fffdfc}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.card-title{font-weight:800;font-size:13px}.actions{display:flex;gap:7px}.btn-small{border:1px solid #ead9dd;background:#fff;padding:7px 10px;border-radius:999px;font-size:10px;font-weight:700;cursor:pointer}.btn-small.delete{color:#963f52}.row{display:grid;grid-template-columns:1.1fr .7fr 1.4fr;gap:10px}.row.two{grid-template-columns:1fr 1fr}.work-row{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}.work-row img{width:120px;height:110px;object-fit:cover;border-radius:14px}.savebar{display:flex;justify-content:flex-end;margin-top:11px}.hint{font-size:10px;color:#6f5a61;margin-top:4px}.toast{display:none}.toast.show{display:block;position:fixed;right:18px;bottom:18px;background:#2f2025;color:#fff;padding:12px 16px;border-radius:12px;z-index:30;font-size:12px}@media(max-width:700px){.intro{align-items:start;flex-direction:column}.form-grid,.row,.row.two{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}.panel-head{align-items:flex-start;flex-direction:column}.save,.add{align-self:stretch}.work-row{grid-template-columns:1fr}.work-row img{width:100%;height:180px}}
+
+/* ===== ЗАЯВКИ, МАСТЕРА, РАСПИСАНИЕ, FAQ ===== */
+/* =========================================================================
+   АДМИНКА — заявки, мастера, расписание, FAQ
+   ========================================================================= */
+.tabs{position:sticky;top:74px;z-index:9;background:#fff9f8;border-bottom:1px solid #ead9dd;display:flex;gap:4px;overflow-x:auto;padding:0 max(14px,calc((100% - 1120px)/2));scrollbar-width:thin}
+.tabs a{font-size:11.5px;font-weight:700;color:#68545b;padding:13px 12px;white-space:nowrap;border-bottom:2px solid transparent;transition:.2s}
+.tabs a:hover{color:#6d2f40}
+.tabs a.active{color:#6d2f40;border-bottom-color:#6d2f40}
+.tabs b{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 5px;background:#6d2f40;color:#fff;border-radius:999px;font-size:9px;margin-left:4px;vertical-align:middle}
+.intro-actions{display:flex;gap:9px;flex-wrap:wrap;flex:none}
+.export{border:1px solid #ead9dd;background:#fff;color:#6d2f40;border-radius:999px;padding:11px 15px;cursor:pointer;font-weight:700;font-size:12px}
+.note{background:#fdf3f5;border:1px solid #f0dbe0;border-left:3px solid #b86d80;border-radius:14px;padding:14px 16px;font-size:12px;line-height:1.65;color:#5f4a51;margin-bottom:18px}
+.note b{color:#6d2f40}
+
+/* --- заявки --- */
+.orders{display:grid;gap:12px}
+.empty{color:#6f5a61;font-size:12.5px;padding:26px;text-align:center;border:1px dashed #ead9dd;border-radius:16px;margin:0}
+/* avoid-ai-design-ignore: K4 — цвет полосы кодирует статус заявки, это не декор */
+.order{display:grid;grid-template-columns:1fr 210px;gap:16px;border:1px solid #ead9dd;border-left:3px solid #c9d3c9;border-radius:17px;padding:17px;background:#fffdfc}
+.order.st-new{border-left-color:#6d2f40}
+.order.st-confirmed{border-left-color:#c99a3f}
+.order.st-done{border-left-color:#5f9e7a}
+.order.st-cancelled{border-left-color:#b9a6ab;opacity:.72}
+.order-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:13px}
+.order-id{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#8a5866}
+.order-badge{font-size:9.5px;font-weight:800;text-transform:uppercase;background:#f1d5db;color:#6d2f40;padding:5px 9px;border-radius:999px}
+.order.st-confirmed .order-badge{background:#f7ecd6;color:#8a6520}
+.order.st-done .order-badge{background:#dff0e6;color:#2f6a4d}
+.order.st-cancelled .order-badge{background:#e9e0e3;color:#5f4a51}
+.order-when{margin-left:auto;font-size:10.5px;color:#6f5a61}
+.order-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.order-grid div{min-width:0}
+.order-grid small{display:block;font-size:9px;text-transform:uppercase;color:#6f5a61;margin-bottom:4px;font-weight:800}
+.order-grid strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.order-grid a{font-size:11.5px;color:#8a5866;display:inline-block;margin-top:2px}
+.order-grid span{font-size:10.5px;color:#6f5a61}
+.order-comment{margin:14px 0 0;padding:11px 13px;background:#fff;border:1px solid #ead9dd;border-radius:12px;font-size:12px;color:#5f4a51}
+.order-actions{display:flex;flex-direction:column;gap:7px}
+.order-actions select{width:100%;padding:9px;border:1px solid #ead9dd;border-radius:10px;background:#fff;font:inherit;font-size:11.5px}
+
+/* --- фильтры-чипы --- */
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #ead9dd;background:#fff;padding:8px 13px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;color:#68545b}
+.chip.active{background:#6d2f40;border-color:#6d2f40;color:#fff}
+
+/* --- поля карточек --- */
+.card input,.card textarea,.card select{width:100%;padding:12px;border:1px solid #ead9dd;border-radius:12px;background:#fff;font:inherit;font-size:13px;color:#302127;margin-bottom:10px}
+.card textarea{min-height:76px;resize:vertical}
+.card .row{margin-bottom:0}
+.card .row input,.card .row select{margin-bottom:0}
+.row.three{grid-template-columns:1fr .5fr .5fr}
+.full-input{width:100%;margin-top:10px}
+.card .field{margin:12px 0 0}
+.card .field input,.card .field textarea,.card .field select{margin-bottom:0}
+.card .field label{display:block;margin-bottom:7px}
+
+/* --- расписание --- */
+.day-picker{display:flex;gap:7px;flex-wrap:wrap}
+.day{position:relative;cursor:pointer}
+.day input{position:absolute;opacity:0;pointer-events:none}
+.day span{display:grid;place-items:center;width:46px;height:46px;border:1px solid #ead9dd;border-radius:14px;background:#fff;font-size:12px;font-weight:700;color:#68545b;transition:.2s}
+.day input:checked+span{background:#6d2f40;border-color:#6d2f40;color:#fff}
+.day input:focus-visible+span{box-shadow:0 0 0 3px rgba(113,54,71,.2)}
+.dur-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px}
+.dur-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #ead9dd;border-radius:12px;padding:9px 12px;background:#fff}
+.dur-row span{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dur-row input{width:82px;flex:none;margin:0}
+
+/* --- услуги мастера --- */
+.svc-picker{display:flex;gap:7px;flex-wrap:wrap}
+.chip-check{position:relative;cursor:pointer}
+.chip-check input{position:absolute;opacity:0;pointer-events:none}
+.chip-check span{display:block;border:1px solid #ead9dd;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:700;color:#68545b;background:#fff;transition:.2s}
+.chip-check input:checked+span{background:#f1d5db;border-color:#e7b8c4;color:#6d2f40}
+.chip-check input:focus-visible+span{box-shadow:0 0 0 3px rgba(113,54,71,.2)}
+.day-picker input,.chip-check input{width:auto;accent-color:#6d2f40}
+
+/* --- пункты «о нас» --- */
+.point-row{display:grid;grid-template-columns:1fr auto;gap:9px;margin-bottom:9px}
+.point-row input{padding:11px;border:1px solid #ead9dd;border-radius:12px;font:inherit;font-size:13px;width:100%}
+.point-row button{align-self:center;border:1px solid #ead9dd;background:#fff;border-radius:999px;width:34px;height:34px;cursor:pointer;color:#963f52}
+
+@media(max-width:900px){
+  .order{grid-template-columns:1fr}
+  .order-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .order-actions{flex-direction:row;flex-wrap:wrap}
+  .order-actions select{width:auto;flex:1;min-width:150px}
+}
+@media(max-width:700px){
+  .tabs{top:0;position:relative}
+  .intro-actions{width:100%}
+  .intro-actions button{flex:1}
+  .order-grid{grid-template-columns:1fr}
+  .order-when{margin-left:0;width:100%}
+  .row.three{grid-template-columns:1fr 1fr}
+  .filters{width:100%}
+}
+/* планшет: интро-авто-строка со кнопками не размещается в одну строку — переносим */
+@media(max-width:960px){
+  .intro{flex-wrap:wrap;gap:18px;align-items:start}
+  .intro-actions{width:100%}
+  .intro-actions button{flex:1 1 auto}
+}
+/* ===== TELEGRAM-БОТ ===== */
+/* =========================================================================
+   АДМИНКА — панель Telegram-бота
+   ========================================================================= */
+.panel-note{margin:-4px 0 20px;font-size:12.5px;line-height:1.65;color:#5f4a51;max-width:720px}
+.bot-steps{margin:18px 0 0;padding-left:20px;font-size:12px;line-height:1.8;color:#5f4a51;max-width:760px}
+.bot-steps li{margin-bottom:6px}
+.bot-steps a{color:#6d2f40;font-weight:700;text-decoration:underline}
+.bot-steps code{background:#f6ecee;border-radius:6px;padding:2px 6px;font-size:11px;color:#8d4052;word-break:break-all}
+.panel-head .actions{gap:8px;flex-wrap:wrap}
+#testBot:disabled{opacity:.6;cursor:progress}
+@media(max-width:700px){
+  .panel-head .actions{width:100%}
+  .panel-head .actions button{flex:1}
+}
+/* ===== РАСПИСАНИЕ ЗАПИСЕЙ ===== */
+/* =========================================================================
+   АДМИНКА — расписание записей
+   ========================================================================= */
+.agenda-summary{font-size:12px;color:#68545b;white-space:nowrap}
+.agenda-summary b{color:#6d2f40;font-size:15px}
+.agenda{display:grid;gap:10px}
+.agenda-day{display:grid;grid-template-columns:190px 1fr;gap:14px;align-items:start;
+  border:1px solid #ead9dd;border-radius:16px;padding:14px;background:#fffdfc}
+.agenda-date b{display:block;font-size:14px;color:#6d2f40}
+.agenda-date small{display:block;font-size:10px;color:#6f5a61;margin-top:3px;font-variant-numeric:tabular-nums}
+.agenda-items{display:grid;gap:7px}
+.agenda-item{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;
+  background:#fff;border:1px solid #ead9dd;border-left:3px solid #e7b8c4;border-radius:12px;padding:9px 12px}
+.agenda-item.confirmed{border-left-color:#c99a3f}
+.agenda-time{font-weight:800;font-size:13px;color:#6d2f40;font-variant-numeric:tabular-nums}
+.agenda-what{min-width:0}
+.agenda-what b{display:block;font-size:13px;overflow-wrap:anywhere}
+.agenda-what small{display:block;font-size:10.5px;color:#6f5a61;margin-top:1px;overflow-wrap:anywhere}
+.agenda-phone{font-size:11px;color:#8a5866;font-weight:700;white-space:nowrap}
+.agenda-phone:hover{text-decoration:underline}
+@media(max-width:760px){
+  .agenda-day{grid-template-columns:1fr;gap:9px}
+  .agenda-date{display:flex;align-items:baseline;gap:9px}
+  .agenda-item{grid-template-columns:52px 1fr;gap:9px}
+  .agenda-phone{grid-column:2}
+}
+/* Страница с объяснением, если данные не загрузились */
+.fatal-body{margin:0;display:grid;place-items:center;min-height:100vh;padding:24px}
+.fatal{max-width:560px;background:#fff;border:1px solid #ead9dd;border-radius:24px;padding:32px;
+  font-family:Manrope,system-ui,sans-serif;color:#302127}
+.fatal h1{font:500 28px/1.2 'Playfair Display',Georgia,serif;margin:0 0 12px;color:#6d2f40}
+.fatal p{font-size:14px;color:#5f4a51;line-height:1.65;margin:0 0 12px}
+.fatal pre{background:#fdf3f5;border-radius:12px;padding:12px 14px;font-size:11px;color:#8d4052;
+  overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin:0 0 14px}
+.fatal code{background:#f6ecee;border-radius:6px;padding:2px 6px;font-size:12px;color:#8d4052}
+.fatal-hint{font-size:12.5px;color:#6f5a61}
+/* ===== ФИЛЬТР ЗАЯВОК ПО ПЕРИОДУ ===== */
+.period-select{border:1px solid #ead9dd;background:#fff;padding:8px 13px;border-radius:999px;font-size:11px;font-weight:700;color:#68545b;cursor:pointer}
+.period-select:focus{outline:0;border-color:#6d2f40}
+.filter-sep{width:1px;background:#ead9dd;margin:2px 3px}
+.order-sent{font-size:9px;font-weight:800;letter-spacing:.07em;color:#2f6a4d;background:#dff0e6;padding:5px 9px;border-radius:999px}
+@media(max-width:700px){.period-select{width:100%}.filter-sep{display:none}}
+/* ===== ПРАВКА ЗАЯВОК И ПЕЧАТЬ ===== */
+.order-grid select,.order-grid input[type="date"],.order-grid input[type="time"]{width:100%;margin-top:5px;
+  padding:8px 10px;border:1px solid #ead9dd;border-radius:10px;background:#fff;font:inherit;font-size:12px;color:#302127}
+.order-grid input[type="time"]{margin-top:6px}
+.order-grid select:focus,.order-grid input:focus{outline:0;border-color:#6d2f40;box-shadow:0 0 0 3px rgba(113,54,71,.12)}
+
+/* Печать расписания на лист */
+@media print{
+  body{background:#fff}
+  header,.tabs,#orders,#settingsAdmin,#botAdmin,#pointsAdmin,#scheduleAdmin,
+  #serviceAdmin,#offerAdmin,#workAdmin,#reviewAdmin,#faqAdmin,.intro,#toast,.filters{display:none!important}
+  .wrap{width:100%;padding:0}
+  .panel{border:0;padding:0;margin:0;page-break-inside:avoid}
+  .agenda-day{grid-template-columns:150px 1fr;border-color:#999;page-break-inside:avoid}
+  .agenda-phone:after{content:""}
+  .btn-small{display:none}
+}
+/* логотип-бейдж теперь SVG */
+.mark{width:36px;height:36px;border:0;border-radius:50%;display:block;flex:none}
+
+/* счётчики на вкладках */
+.tabs a b{font-size:10px;background:#6d2f40;color:#fff;border-radius:999px;padding:2px 8px;margin-left:3px;font-weight:800}
+
+/* очередь модерации отзывов */
+.rv-queue-wrap{margin:0 0 18px}
+.rv-queue-wrap[hidden]{display:none}
+.rv-queue-h{font-size:12px;text-transform:uppercase;color:#6d2f40;margin:6px 0 12px}
+.rv-rejected-h{margin-top:24px;color:#9a5870}
+.rv-reason{margin:0 0 10px;font-size:11px;font-weight:700;color:#9a5870;background:#f9edf1;border-radius:9px;padding:7px 10px;display:inline-block}
+.rv-queue-h small{color:#6f5a61;text-transform:none}
+.rv-hint{color:#6f5a61;font-size:12px;margin:0 0 12px}
+/* avoid-ai-design-ignore: K4 — полоса означает «на проверке» / «отклонён» */
+.rv-queue-card{border:1px solid #ead9dd;border-left:3px solid #a8873c;border-radius:17px;background:#fffdfc;padding:15px 17px;margin-bottom:12px}
+.rv-queue-card.rejected{border-left-color:#b98492;opacity:.75}
+.rv-queue-meta{font-size:10.5px;color:#6f5a61;letter-spacing:.03em}
+.rv-queue-text{margin:8px 0 12px;font-size:13px;line-height:1.5;color:#4d383f;white-space:pre-line}
+.rv-queue-card .actions{justify-content:flex-end}
+.btn-small.publish{background:#6d2f40;border-color:#6d2f40;color:#fff}
+.btn-small.publish:hover{background:#5d2b3a}
+
+/* =========================================================================
+   АДАПТИВНОСТЬ админки под планшет/телефон
+   ========================================================================= */
+.actions{flex-wrap:wrap}
+.rv-queue-meta{overflow-wrap:anywhere;text-align:right;max-width:60%}
+.card-head{flex-wrap:wrap}
+
+@media(max-width:700px){
+  .panel{padding:16px;border-radius:18px;margin-top:12px}
+  .panel h2{font-size:22px}
+  .panel-head{flex-direction:column;align-items:stretch;gap:12px}
+  .intro h1{font-size:clamp(30px,9vw,42px)}
+  .intro{flex-wrap:wrap;align-items:start}
+  .form-grid{grid-template-columns:1fr}
+  /* перечисленные сетки карточек сворачиваются в одну колонку */
+  .row,.row.two,.row.three,.work-row{grid-template-columns:1fr}
+  .card{padding:14px}
+  .btn-small{padding:9px 12px}
+  .agenda-item .btn-small.delete{width:auto}
+  .rv-queue-card .actions{justify-content:flex-start}
+  .rv-queue-meta{text-align:left;max-width:100%}
+  /* header админки: узкие экраны */
+  header{padding:0 14px}
+  header strong{font-size:11px}
+  header small{display:none}
+}
+
+/* стрелки-каретки вместо текстовых глифов (ссылка «Открыть сайт», кнопки мессенджеров) */
+.btn-small i, header > a i, header a[href="index.html"] i{display:inline-block;width:6px;height:6px;border:0 solid currentColor;border-top-width:1.5px;border-right-width:1.5px;transform:rotate(45deg);margin:-2px 0 0 2px}
+
+@media(max-width:420px){
+  .tabs a{font-size:10.5px;padding:11px 9px}
+  .export{font-size:10px;padding:9px 10px}
+  .agenda-item{grid-template-columns:46px 1fr}
+}

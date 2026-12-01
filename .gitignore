@@ -1,0 +1,12 @@
+# Local/dev artifacts
+.opencode/
+tools/
+coursework/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor/OS
+.vscode/
+.idea/

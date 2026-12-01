@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7edf0" />
+  <meta name="description" content="Beauty Space — персональная beauty-студия. Маникюр, педикюр, волосы, брови и ресницы. Онлайн-запись: выберите мастера, дату и время в календаре занятости." />
+  <title>Beauty Space — красота начинается с тебя</title>
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="/" />
+  <!-- avoid-ai-design-ignore-file: K7 — фокус-стили подключены в styles.css (:focus-visible) -->
+
+  <!-- соцсети: как карточка выглядит при отправке ссылки -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="/" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="Beauty Space" />
+  <meta property="og:title" content="Beauty Space — beauty-студия" />
+  <meta property="og:description" content="Маникюр, педикюр, волосы, брови и ресницы. Запись онлайн: выберите мастера, дату и время." />
+  <meta property="og:image" content="img/hero-manicure.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- данные для поисковиков: адрес, часы работы, услуги -->
+  <script type="application/ld+json" id="ldData">{}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236d2f40'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23e7b8c4' stroke-width='1.6'/%3E%3Ctext x='32' y='38' font-family='Georgia,serif' font-size='20' font-weight='500' text-anchor='middle' fill='%23fff7f4'%3EBS%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css?v=45" />
+</head>
+<body data-page="index">
+  <div id="siteTop"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap" id="siteHeader"></div>
+  </header>
+
+  <main>
+    <!-- ======================= HERO ======================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="hero-kicker">Персональная beauty-студия</p>
+          <h1>Красота, которая начинается с тебя.</h1>
+          <p class="hero-text">Маникюр, педикюр, волосы, брови и ресницы — всё в одном уютном пространстве. Бережно, аккуратно и с вниманием к деталям.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#booking">Выбрать время</a>
+            <a class="btn btn-ghost" href="about.html">Подробнее о нас</a>
+          </div>
+          <div class="hero-meta">
+            <div id="heroRatingItem"><strong id="heroRating">4,9/5</strong><span>оценка клиентов</span></div>
+            <div><strong id="heroDirs">4</strong><span>beauty-направления</span></div>
+            <div><strong>по записи</strong><span>удобное время</span></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal delay-1">
+          <div class="hero-card">
+            <img src="img/hero-manicure.jpg" alt="Маникюр в Beauty Space" data-zoom="img/hero-manicure.jpg" />
+            <div class="floating-note"><span>♡</span><div><strong>Твоя beauty-пауза</strong><small>Находка, ул. Постышева 54</small></div></div>
+            <div class="vertical-label">BEAUTY / SPACE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee" aria-label="Направления">
+      <div class="marquee-track">
+        <div class="marquee-group"><span>MANICURE</span><b>♡</b><span>PEDICURE</span><b>♡</b><span>HAIR</span><b>♡</b><span>BROWS &amp; LASHES</span><b>♡</b><span>COSMETOLOGY</span><b>♡</b></div>
+        <div class="marquee-group" aria-hidden="true"><span>MANICURE</span><b>♡</b><span>PEDICURE</span><b>♡</b><span>HAIR</span><b>♡</b><span>BROWS &amp; LASHES</span><b>♡</b><span>COSMETOLOGY</span><b>♡</b></div>
+      </div>
+    </section>
+
+    <!-- ======================= ПРЕИМУЩЕСТВА ======================= -->
+    <section class="page-section">
+      <div class="container">
+        <div class="adv-grid">
+          <div class="adv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M9 7V4h6v3"/><path d="M4 12h16"/></svg><strong>Подбор под вас</strong><span>Сначала консультация, потом процедура — без навязанных курсов.</span></div>
+          <div class="adv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 5 3.4 7.6 8 8 4.6-.4 8-3 8-8V7z"/><path d="m9 12 2 2 4-4"/></svg><strong>Бережные техники</strong><span>Работаем аккуратно, сохраняя защитный барьер кожи.</span></div>
+          <div class="adv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><strong>Запись по времени</strong><span>Календарь показывает только реально свободные слоты.</span></div>
+          <div class="adv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/><path d="M9 8h6"/></svg><strong>Честные цены</strong><span>Стоимость указана заранее, без сюрпризов в кресле.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= УСЛУГИ ======================= -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><h2>Услуги для твоего<br>идеального образа</h2></div>
+          <p>Выбирай процедуру, которая подходит именно тебе. Цены на базовые услуги фиксированные, сложные работы — от указанной стоимости.</p>
+        </div>
+        <div class="service-grid" id="serviceGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================= МАСТЕРА ======================= -->
+    <section class="section masters" id="masters">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><h2>Мастера, которым<br>хочется доверять</h2></div>
+          <p>Каждый мастер работает в своей области и повышает квалификацию. Откройте страницу мастера, а фотографию можно увеличить прямо здесь.</p>
+        </div>
+        <div class="master-grid" id="masterGrid"></div>
+        <div class="section-more"><a class="btn btn-ghost" href="masters.html">Все мастера</a></div>
+      </div>
+    </section>
+
+    <!-- ======================= АКЦИИ ======================= -->
+    <section class="promo-section" id="offers">
+      <div class="container promo-grid">
+        <div class="promo-main reveal">
+          <div class="promo-badge">АКЦИЯ, ДЛЯ НОВЫХ КЛИЕНТОВ</div>
+          <h2 id="heroOfferTitle">−15% на первое посещение</h2>
+          <p id="heroOfferText">Познакомимся, подберём процедуру и сделаем твою первую beauty-встречу особенно приятной.</p>
+          <a class="btn btn-light" href="#booking">Воспользоваться предложением</a>
+        </div>
+        <div class="promo-side" id="offerSide"></div>
+      </div>
+    </section>
+
+    <!-- ======================= РАБОТЫ ======================= -->
+    <section class="section works" id="works">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><h2>Наши работы<br>в деталях</h2></div>
+          <p>Собери референс или просто выбери настроение. Здесь можно быстро посмотреть работы по направлениям.</p>
+        </div>
+        <div class="filters reveal" id="workFilters"></div>
+        <div class="work-grid" id="workGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================= О НАС ======================= -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-image reveal"><img src="img/about-studio.jpg" alt="Интерьер beauty-кабинета" data-zoom="img/about-studio.jpg" /><span>кабинет в центре Находки</span></div>
+        <div class="about-copy reveal delay-1">
+          <h2>Небольшое пространство.<br>Большое внимание к тебе.</h2>
+          <p id="aboutText">Beauty Space — это персональная beauty-студия в уютном арендованном кабинете. Здесь нет суеты большого салона: только запись по времени, спокойная атмосфера и внимание к деталям.</p>
+          <div class="about-points" id="aboutPoints"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ОТЗЫВЫ ======================= -->
+    <section class="section reviews">
+      <div class="container">
+        <div class="review-top reveal"><div><p class="eyebrow"><span></span> ОТЗЫВЫ ПУБЛИКУЮТСЯ СРАЗУ</p><h2>Нам доверяют<br>снова и снова</h2></div><div class="rating"><strong>★★★★★</strong><b id="ratingAvg">—/5</b><span id="ratingCount">пока нет оценок</span></div></div>
+        <div class="review-grid" id="reviewGrid"></div>
+        <p class="reviews-empty" id="reviewsEmpty" hidden>Отзывов пока нет — оставьте первый, нам важно ваше мнение.</p>
+        <div class="review-cta reveal">
+          <p>Понравилось у нас? Расскажите другим — отзыв появится на сайте сразу, а грубые комментарии отсечёт автопроверка.</p>
+          <button type="button" class="btn btn-outline" id="openReview">Оставить отзыв</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ЗАПИСЬ / КАЛЕНДАРЬ ======================= -->
+    <section class="booking" id="booking">
+      <div class="container booking-grid">
+        <div class="booking-copy reveal">
+          <p class="eyebrow"><span></span> СЛОТЫ В РЕАЛЬНОМ ВРЕМЕНИ</p>
+          <h2>Выбери время —<br>мы всё подготовим</h2>
+          <p>Календарь занятости показывает свободные слоты в реальном времени. Выбери услугу, мастера, дату и время — заявка сохранится и придёт нам, а вам останется подтвердить её в мессенджере.</p>
+          <ul class="booking-steps">
+            <li><span>1</span> Услуга и мастер</li>
+            <li><span>2</span> Дата в календаре</li>
+            <li><span>3</span> Удобное время</li>
+            <li><span>4</span> Контакты и отправка</li>
+          </ul>
+          <div class="channel-row">
+            <a id="vkLink" class="channel" href="https://vk.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg> ВКонтакте</a>
+            <a id="maxLink" class="channel" href="https://max.ru/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.769 0A1.77 1.77 0 0 0 0 1.769V22.23A1.77 1.77 0 0 0 1.769 24H22.23A1.77 1.77 0 0 0 24 22.231V1.77A1.77 1.77 0 0 0 22.231 0zm12.485 3.28a4.301 4.301 0 0 1 4.3 4.302 4.301 4.301 0 0 1-1.993 3.63 6.085 6.085 0 0 1 1.054 3.422 6.085 6.085 0 0 1-6.085 6.085 6.085 6.085 0 0 1-6.085-6.085 6.085 6.085 0 0 1 4.66-5.916 4.301 4.301 0 0 1-.152-1.136 4.301 4.301 0 0 1 4.301-4.301zm0 1.849a2.453 2.453 0 0 0-2.453 2.453 2.453 2.453 0 0 0 2.453 2.453 2.453 2.453 0 0 0 2.453-2.453 2.453 2.453 0 0 0-2.453-2.453zm-2.724 5.268a4.237 4.237 0 0 0-4.237 4.237 4.237 4.237 0 0 0 4.237 4.237 4.237 4.237 0 0 0 4.237-4.237 4.237 4.237 0 0 0-4.237-4.237zm.032 2.54a1.781 1.781 0 1 1 0 3.562 1.781 1.781 0 0 1 0-3.562Z"/></svg> Max</a>
+          </div>
+        </div>
+
+        <div class="booking-card reveal delay-1" id="bookingCard">
+          <!-- прогресс -->
+          <div class="stepper" id="stepper" role="list">
+            <button type="button" class="step active" data-step="1" role="listitem"><i>1</i><span>Услуга</span></button>
+            <button type="button" class="step" data-step="2" role="listitem"><i>2</i><span>Мастер</span></button>
+            <button type="button" class="step" data-step="3" role="listitem"><i>3</i><span>Время</span></button>
+            <button type="button" class="step" data-step="4" role="listitem"><i>4</i><span>Контакты</span></button>
+          </div>
+
+          <form id="orderForm" novalidate>
+            <div class="form-error" id="formError" role="alert"></div>
+
+            <!-- ШАГ 1 — услуга -->
+            <div class="step-panel active" data-panel="1">
+              <label class="field-label" for="bookingService">Выберите услугу</label>
+              <select id="bookingService" class="form-input"></select>
+              <div class="dur-row" id="durRow"></div>
+              <button type="button" class="btn btn-primary full next" data-next="2">К мастеру</button>
+            </div>
+
+            <!-- ШАГ 2 — мастер -->
+            <div class="step-panel" data-panel="2">
+              <label class="field-label">Выберите мастера</label>
+              <div class="master-picker" id="masterPicker"></div>
+              <div class="step-nav">
+                <button type="button" class="btn btn-outline" data-prev="1"><i aria-hidden="true"></i> Назад</button>
+                <button type="button" class="btn btn-primary next" data-next="3">К дате</button>
+              </div>
+            </div>
+
+            <!-- ШАГ 3 — календарь + время -->
+            <div class="step-panel" data-panel="3">
+              <div class="cal">
+                <div class="cal-head">
+                  <button type="button" class="cal-nav" id="calPrev" aria-label="Предыдущий месяц"><i aria-hidden="true"></i></button>
+                  <strong id="calTitle">—</strong>
+                  <button type="button" class="cal-nav" id="calNext" aria-label="Следующий месяц"><i aria-hidden="true"></i></button>
+                </div>
+                <div class="cal-dow"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+                <div class="cal-grid" id="calGrid"></div>
+                <div class="cal-legend">
+                  <em class="lg-free"></em> есть места
+                  <em class="lg-few"></em> мало мест
+                  <em class="lg-busy"></em> занято
+                  <em class="lg-closed"></em> выходной
+                </div>
+              </div>
+              <div class="slots-wrap" id="slotsWrap">
+                <label class="field-label">Свободное время<small id="slotsFor"></small></label>
+                <div class="slots" id="timeSlots"></div>
+                <p class="cal-hint" id="calendarHint"></p>
+              </div>
+              <div class="step-nav">
+                <button type="button" class="btn btn-outline" data-prev="2"><i aria-hidden="true"></i> Назад</button>
+                <button type="button" class="btn btn-primary next" data-next="4" id="toContacts" disabled>К данным</button>
+              </div>
+            </div>
+
+            <!-- ШАГ 4 — контакты -->
+            <div class="step-panel" data-panel="4">
+              <div class="summary" id="orderSummary"></div>
+              <div class="form-2col">
+                <div class="field"><label class="field-label" for="clientName">Как к тебе обращаться *</label><input id="clientName" class="form-input" type="text" autocomplete="name" placeholder="Имя" /></div>
+                <div class="field"><label class="field-label" for="clientPhone">Телефон *</label><input id="clientPhone" class="form-input" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" /></div>
+              </div>
+              <div class="field"><label class="field-label" for="clientComment">Пожелания или комментарий</label><textarea id="clientComment" class="form-input" rows="3" placeholder="Например: хочу тёплый оттенок покрытия, есть референс"></textarea></div>
+              <label class="check"><input type="checkbox" id="clientAgree" /><span>Согласна на обработку персональных данных</span></label>
+              <div class="step-nav">
+                <button type="button" class="btn btn-outline" data-prev="3"><i aria-hidden="true"></i> Назад</button>
+                <button type="submit" class="btn btn-primary">Отправить заявку</button>
+              </div>
+            </div>
+
+            <!-- ГОТОВО -->
+            <div class="step-panel" id="donePanel" data-panel="done">
+              <div class="done-icon">✓</div>
+              <h3>Заявка принята!</h3>
+              <p id="doneText"></p>
+              <p class="deliver-note" id="doneDeliver" role="status"></p>
+              <div class="done-actions">
+                <a class="btn btn-primary full" id="doneVk" href="https://vk.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg> Написать ВКонтакте</a>
+                <a class="btn btn-outline full" id="doneMax" href="https://max.ru/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.254 3.28a4.301 4.301 0 0 1 4.3 4.302 4.301 4.301 0 0 1-1.993 3.63 6.085 6.085 0 0 1 1.054 3.422 6.085 6.085 0 0 1-6.085 6.085 6.085 6.085 0 0 1-6.085-6.085 6.085 6.085 0 0 1 4.66-5.916 4.301 4.301 0 0 1-.152-1.136 4.301 4.301 0 0 1 4.301-4.301zm0 1.849a2.453 2.453 0 0 0-2.453 2.453 2.453 2.453 0 0 0 2.453 2.453 2.453 2.453 0 0 0 2.453-2.453 2.453 2.453 0 0 0-2.453-2.453zm-2.724 5.268a4.237 4.237 0 0 0-4.237 4.237 4.237 4.237 0 0 0 4.237 4.237 4.237 4.237 0 0 0 4.237-4.237 4.237 4.237 0 0 0-4.237-4.237zm.032 2.54a1.781 1.781 0 1 1 0 3.562 1.781 1.781 0 0 1 0-3.562Z"/></svg> Написать в Max</a>
+                <button type="button" class="btn btn-ghost full" id="doneAgain">Записаться ещё раз</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= FAQ ======================= -->
+    <section class="section faq" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-intro reveal">
+          <h2>Отвечаем<br>заранее</h2>
+          <p>Собрали то, что спрашивают чаще всего. Если ответа нет — просто напишите нам в мессенджер.</p>
+        </div>
+        <div class="faq-list reveal delay-1" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ======================= КОНТАКТЫ ======================= -->
+    <section class="section contacts" id="contacts">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <h2>Увидимся<br>в Beauty Space</h2>
+            <p id="contactIntro">Приём по предварительной записи в арендованном beauty-кабинете.</p>
+            <a class="btn btn-light" href="#booking">Записаться на приём</a>
+          </div>
+          <div class="contact-list">
+            <a id="phoneLink" href="tel:+79143294214"><small>Телефон</small><strong id="phoneText">+7 (914) 329-42-14</strong></a>
+            <a id="vkContact" href="https://vk.com/" target="_blank" rel="noopener"><small>ВКонтакте</small><strong>Сообщество Beauty Space</strong></a>
+            <a id="maxContact" href="https://max.ru/" target="_blank" rel="noopener"><small>Max</small><strong>Написать администратору</strong></a>
+            <div><small>Адрес</small><strong id="addressText">Адрес сообщается при записи</strong></div>
+            <div><small>График</small><strong id="scheduleText">Ежедневно, 10:00–20:00</strong></div>
+            <div><small>Занятость</small><strong id="slotsLeft">—</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <!-- мобильная фиксированная кнопка -->
+  <a class="mobile-cta" href="#booking">Записаться</a>
+
+  <div class="modal" id="lightbox" aria-hidden="true"><button id="closeLightbox" aria-label="Закрыть">×</button><img id="lightboxImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3C/svg%3E" alt="" /></div>
+
+  <div class="modal master-modal" id="masterModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mmName">
+    <button class="mm-close" id="closeMaster" aria-label="Закрыть">×</button>
+    <div class="mm-body" id="masterModalBody"></div>
+  </div>
+
+  <!-- модалка: форма отзыва → очередь модерации в админке -->
+  <div class="modal review-modal" id="reviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rvTitle">
+    <div class="rv-body">
+      <button class="mm-close" id="closeReview" aria-label="Закрыть">×</button>
+      <h3 id="rvTitle">Отзыв о студии</h3>
+      <p class="rv-sub">Пара предложений — и ваш отзыв увидят другие гости. Публикуем сразу: грубости отсекает автопроверка.</p>
+      <form id="reviewForm" novalidate>
+        <label class="rv-field">Ваше имя
+          <input id="rvName" maxlength="60" placeholder="Как к вам обращаться?">
+        </label>
+        <div class="rv-field">Оценка
+          <div class="rv-stars">
+            <label data-v="5" title="5"><input type="radio" name="rvRating" value="5" checked><span>★</span></label>
+            <label data-v="4" title="4"><input type="radio" name="rvRating" value="4"><span>★</span></label>
+            <label data-v="3" title="3"><input type="radio" name="rvRating" value="3"><span>★</span></label>
+            <label data-v="2" title="2"><input type="radio" name="rvRating" value="2"><span>★</span></label>
+            <label data-v="1" title="1"><input type="radio" name="rvRating" value="1"><span>★</span></label>
+          </div>
+        </div>
+        <label class="rv-field">Мастер
+          <select id="rvMaster"></select>
+        </label>
+        <label class="rv-field">Отзыв
+          <textarea id="rvText" rows="4" maxlength="600" placeholder="Что понравилось? Что можно улучшить?"></textarea>
+        </label>
+        <p class="form-error" id="rvError"></p>
+        <button type="submit" class="btn btn-primary full">Опубликовать отзыв</button>
+      </form>
+      <p class="rv-success" id="rvSuccess" hidden></p>
+    </div>
+  </div>
+
+<div id="cookieBar" hidden></div>
+<script src="data.js?v=13"></script>
+<script src="site.js?v=18"></script>
+<script src="app.js?v=16"></script>
+</body>
+</html>

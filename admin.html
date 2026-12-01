@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- avoid-ai-design-ignore-file: K7 — фокус-стили подключены в admin.css (:focus-visible) -->
+<meta name="description" content="Панель управления сайтом Beauty Space: заявки с формы записи, мастера, расписание занятости, услуги и модерация отзывов.">
+<title>Beauty Space — админка</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236d2f40'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23e7b8c4' stroke-width='1.6'/%3E%3Ctext x='32' y='38' font-family='Georgia,serif' font-size='20' font-weight='500' text-anchor='middle' fill='%23fff7f4'%3EBS%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="admin.css?v=14">
+</head>
+<body>
+<header>
+  <div><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#6d2f40"></circle><circle cx="60" cy="60" r="52" fill="none" stroke="#e7b8c4" stroke-width="2"></circle><path d="M60 14 C61 19 63.4 21.4 68 22.4 C63.4 23.4 61 25.8 60 30.8 C59 25.8 56.6 23.4 52 22.4 C56.6 21.4 59 19 60 14 Z" fill="#e7b8c4"></path><path d="M60 90.2 C61 95.2 63.4 97.6 68 98.6 C63.4 99.6 61 102 60 107 C59 102 56.6 99.6 52 98.6 C56.6 97.6 59 95.2 60 90.2 Z" fill="#e7b8c4"></path><text x="60" y="71" text-anchor="middle" font-family="Georgia,serif" font-size="38" font-weight="500" letter-spacing="1" fill="#fff7f4">BS</text></svg><strong>BEAUTY SPACE</strong><small>админка</small></div>
+  <a href="index.html">Открыть сайт <i aria-hidden="true"></i></a>
+</header>
+
+<nav class="tabs">
+  <a href="#orders" class="active">Заявки <b id="ordersBadge" hidden>0</b></a>
+  <a href="#mastersAdmin">Мастера</a>
+  <a href="#scheduleAdmin">График</a>
+  <a href="#settingsAdmin">Контакты</a>
+  <a href="#botAdmin">Бот</a>
+  <a href="#pointsAdmin">О нас</a>
+  <a href="#serviceAdmin">Услуги</a>
+  <a href="#offerAdmin">Акции</a>
+  <a href="#workAdmin">Галерея</a>
+  <a href="#reviewAdmin">Отзывы <b id="reviewsBadge" hidden>0</b></a>
+  <a href="#faqAdmin">Вопросы</a>
+</nav>
+
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <p>УПРАВЛЕНИЕ САЙТОМ</p>
+      <h1>Всё важное —<br>в одном месте.</h1>
+      <span>Заявки с сайта, мастера, расписание занятости и все тексты редактируются здесь — без изменения кода.</span>
+    </div>
+    <div class="intro-actions">
+      <button class="export" id="backupBtn">Скачать копию (JSON)</button>
+      <button class="export" id="restoreBtn">Загрузить из файла</button>
+      <button class="export" id="exportOrders">Заявки в CSV</button>
+      <button id="reset" class="danger">Сбросить демо-данные</button>
+    </div>
+    <input type="file" id="restoreFile" accept="application/json,.json" hidden />
+  </section>
+
+  <div class="note">
+    <b>Важно:</b> админка и сайт работают на одном компьютере и в одном браузере. Заявки сохраняются в памяти браузера
+    (localStorage), поэтому их не увидит посетитель сайта. Для настоящего публичного сайта потребуется подключить
+    сервер или Telegram-бот — об этом написано в README.md.
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- ============ РАСПИСАНИЕ ============ -->
+  <section class="panel" id="agendaAdmin">
+    <div class="panel-head">
+      <div><small>БЛИЖАЙШИЕ ДНИ</small><h2>Расписание записей</h2></div>
+      <div class="actions">
+        <span class="agenda-summary" id="agendaSummary"></span>
+        <button class="add" id="printAgenda">Печать</button>
+      </div>
+    </div>
+    <div class="agenda" id="agendaList"></div>
+  </section>
+
+  <!-- ============ ЗАЯВКИ ============ -->
+  <section class="panel" id="orders">
+    <div class="panel-head">
+      <div><small>ЗАПИСИ С САЙТА</small><h2>Заявки</h2></div>
+      <div class="filters">
+        <select id="orderPeriod" class="period-select" aria-label="Период">
+          <option value="all">За всё время</option>
+          <option value="7">Заявки за 7 дней</option>
+          <option value="30">Заявки за 30 дней</option>
+          <option value="90">Заявки за 90 дней</option>
+          <option value="upcoming">Только предстоящие визиты</option>
+        </select>
+        <span class="filter-sep"></span>
+        <button class="chip active" data-status="all">Все</button>
+        <button class="chip" data-status="new">Новые</button>
+        <button class="chip" data-status="confirmed">Подтверждены</button>
+        <button class="chip" data-status="done">Выполнены</button>
+        <button class="chip" data-status="cancelled">Отменены</button>
+      </div>
+    </div>
+    <div class="orders" id="ordersList"></div>
+  </section>
+
+  <!-- ============ МАСТЕРА ============ -->
+  <section class="panel" id="mastersAdmin">
+    <div class="panel-head">
+      <div><small>КОМАНДА</small><h2>Мастера</h2></div>
+      <button class="add" id="addMaster">+ Добавить мастера</button>
+    </div>
+    <div class="cards" id="masterAdmin"></div>
+  </section>
+
+  <!-- ============ ГРАФИК ============ -->
+  <section class="panel" id="scheduleAdmin">
+    <div class="panel-head">
+      <div><small>КАЛЕНДАРЬ ЗАНЯТОСТИ</small><h2>Расписание работы</h2></div>
+      <button class="save" data-save="schedule">Сохранить</button>
+    </div>
+    <div class="form-grid" id="scheduleForm"></div>
+    <p class="hint" id="scheduleHint"></p>
+  </section>
+
+  <!-- ============ КОНТАКТЫ ============ -->
+  <section class="panel" id="settingsAdmin">
+    <div class="panel-head">
+      <div><small>КОНТАКТЫ</small><h2>Основная информация</h2></div>
+      <button class="save" data-save="settings">Сохранить</button>
+    </div>
+    <div class="form-grid" id="settingsForm"></div>
+  </section>
+
+  <!-- ============ TELEGRAM-БОТ ============ -->
+  <section class="panel" id="botAdmin">
+    <div class="panel-head">
+      <div><small>ДОСТАВКА ЗАЯВОК</small><h2>Telegram-бот</h2></div>
+      <div class="actions">
+        <button class="add" id="testBot">Проверить бота</button>
+        <button class="save" data-save="settings">Сохранить</button>
+      </div>
+    </div>
+    <p class="panel-note">
+      Если поля заполнены, каждая заявка с сайта автоматически приходит боту в Telegram —
+      вам не нужно ждать, пока клиент нажмёт кнопку в мессенджере.
+    </p>
+    <div class="form-grid" id="botForm"></div>
+    <ol class="bot-steps">
+      <li>Откройте <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> в Telegram и отправьте <code>/newbot</code> — получите токен вида <code>7123456789:AAH...</code>.</li>
+      <li>Вставьте токен в поле «Токен бота» и сохраните.</li>
+      <li>Откройте своего бота и нажмите <b>Запустить</b>, затем отправьте ему любое сообщение.</li>
+      <li>Откройте <a href="https://api.telegram.org/bot&lt;ТОКЕН&gt;/getUpdates" target="_blank" rel="noopener">api.telegram.org/bot&lt;ТОКЕН&gt;/getUpdates</a> и найдите поле <code>chat.id</code> — это и есть Chat ID.</li>
+      <li>Вставьте Chat ID, сохраните и нажмите «Проверить бота».</li>
+    </ol>
+  </section>
+
+  <!-- ============ О НАС ============ -->
+  <section class="panel" id="pointsAdmin">
+    <div class="panel-head">
+      <div><small>БЛОК «О НАС»</small><h2>Пункты блока „О нас“</h2></div>
+      <div class="actions">
+        <button class="add" id="addPoint">+ Добавить пункт</button>
+        <button class="save" data-save="settings">Сохранить</button>
+      </div>
+    </div>
+    <div id="pointsForm"></div>
+  </section>
+
+  <!-- ============ УСЛУГИ ============ -->
+  <section class="panel" id="serviceAdmin">
+    <div class="panel-head">
+      <div><small>УСЛУГИ</small><h2>Карточки услуг</h2></div>
+      <button class="add" id="addService">+ Добавить услугу</button>
+    </div>
+    <div class="cards" id="serviceCards"></div>
+  </section>
+
+  <!-- ============ АКЦИИ ============ -->
+  <section class="panel" id="offerAdmin">
+    <div class="panel-head">
+      <div><small>АКЦИИ</small><h2>Акции и предложения</h2></div>
+      <button class="add" id="addOffer">+ Добавить акцию</button>
+    </div>
+    <div class="cards" id="offerCards"></div>
+  </section>
+
+  <!-- ============ ГАЛЕРЕЯ ============ -->
+  <section class="panel" id="workAdmin">
+    <div class="panel-head">
+      <div><small>НАШИ РАБОТЫ</small><h2>Галерея</h2></div>
+      <button class="add" id="addWork">+ Добавить работу</button>
+    </div>
+    <div class="cards" id="workCards"></div>
+  </section>
+
+  <!-- ============ ОТЗЫВЫ ============ -->
+  <section class="panel" id="reviewAdmin">
+    <div class="panel-head">
+      <div><small>ОТЗЫВЫ</small><h2>Отзывы клиентов</h2></div>
+      <button class="add" id="addReview">+ Добавить отзыв</button>
+    </div>
+    <!-- очередь модерации: сюда приходят отзывы из формы на сайте -->
+    <div class="rv-queue-wrap" id="rvQueueWrap">
+      <h3 class="rv-queue-h">На модерации <small>(отзывы с формы сайта)</small></h3>
+      <div id="reviewQueue"></div>
+      <div id="reviewRejected"></div>
+    </div>
+    <p class="rv-hint">Ниже — уже опубликованные отзывы. Здесь их можно поправить или убрать с сайта.</p>
+    <div class="cards" id="reviewCards"></div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="panel" id="faqAdmin">
+    <div class="panel-head">
+      <div><small>ВОПРОСЫ</small><h2>Блок вопросов и ответов</h2></div>
+      <button class="add" id="addFaq">+ Добавить вопрос</button>
+    </div>
+    <div class="cards" id="faqCards"></div>
+  </section>
+</main>
+
+<script src="data.js?v=13"></script>
+<script src="admin.js?v=12"></script>
+</body>
+</html>

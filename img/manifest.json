@@ -1,0 +1,25 @@
+{
+  "files": {
+    "1521590832167-7bcbfaa6381f": "about-studio.jpg",
+    "1604654894610-df63bc536371": "hero-manicure.jpg",
+    "1596704017254-9b121068fb31": "master-alina.jpg",
+    "1601412436009-d964bd02edbc": "master-daria.jpg",
+    "1438761681033-6461ffad8d80": "master-elena.jpg",
+    "1573496359142-b8d87734a5a2": "master-irina.jpg",
+    "1544005313-94ddf0286df2": "master-maria.jpg",
+    "1519415387722-a1c3bbef716c": "work-brow-treatment.jpg",
+    "1620331311520-246422fd82f9": "work-brushes.jpg",
+    "1487412947147-5cebf100ffc2": "work-eye-makeup.jpg",
+    "1595476108010-b4d1f102b1b1": "work-hair-wash.jpg",
+    "1562322140-8baeececf3df": "work-hairdressing.jpg",
+    "1512290923902-8a9f81dc236c": "work-lash-lifting.jpg",
+    "1583001931096-959e9a1a6223": "work-natural-brows.jpg",
+    "1610992015732-2449b76344bc": "work-nude-nails.jpg",
+    "1632345031435-8727f6897d53": "work-pink-nails.jpg",
+    "1519014816548-bf5fe059798b": "work-red-nails.jpg"
+  },
+  "failed": [
+    "work-soft-waves.jpg",
+    "work-tools-flatlay.jpg"
+  ]
+}
