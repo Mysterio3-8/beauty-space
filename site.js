@@ -48,7 +48,6 @@
 
   var NAV = [
     ['Услуги', 'services.html'],
-    ['Акции', 'offers.html'],
     ['Цены', 'prices.html'],
     ['Мастера', 'masters.html'],
     ['О нас', 'about.html'],
@@ -94,7 +93,6 @@
       '<div class="announcement"><div class="container announcement-in">' +
         '<span class="announcement-badge">АКЦИЯ</span>' +
         '<span id="announcementText" role="status" aria-live="polite">' + esc(promo) + '</span>' +
-        '<a href="offers.html">Все акции <span aria-hidden="true">→</span></a>' +
       '</div></div>';
   }
 
@@ -187,8 +185,8 @@
           '</div>' +
           '<div class="footer-col">' +
             '<p class="footer-head">Меню</p>' +
-            '<a href="offers.html">Акции</a><a href="prices.html">Цены</a>' +
-            '<a href="masters.html">Мастера</a><a href="contacts.html">Контакты</a>' +
+            '<a href="prices.html">Цены</a><a href="masters.html">Мастера</a>' +
+            '<a href="contacts.html">Контакты</a>' +
             '<a href="about.html">О нас</a><a href="faq.html">Вопрос-ответ</a>' +
             '<a href="reviews.html">Отзывы</a><a href="gift.html">Подарочный сертификат</a>' +
           '</div>' +
@@ -303,7 +301,6 @@
     var items = [
       { title: 'Главная', desc: 'Beauty Space — beauty-студия в Находке', url: home },
       { title: 'Услуги', desc: 'Все направления и процедуры', url: 'services.html' },
-      { title: 'Акции', desc: 'Пять текущих предложений', url: 'offers.html' },
       { title: 'Цены', desc: 'Стоимость процедур', url: 'prices.html' },
       { title: 'Мастера', desc: 'Команда Beauty Space', url: 'masters.html' },
       { title: 'О нас', desc: 'Студия, специалисты, подход', url: 'about.html' },
