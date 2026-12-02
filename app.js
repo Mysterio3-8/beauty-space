@@ -83,19 +83,36 @@ function defaultOrders() {
   ];
 }
 
-const getOrders = () => {
+let ORDERS_CACHE = [];
+const getOrders = () => ORDERS_CACHE;
+const saveOrders = list => {
+  ORDERS_CACHE = Array.isArray(list) ? list : [];
+  try { localStorage.setItem(ORDERS_KEY, JSON.stringify(ORDERS_CACHE)); } catch (e) {}
+};
+function seedOrdersCache() {
   try {
     const raw = localStorage.getItem(ORDERS_KEY);
     if (raw === null) {
-      const seeded = defaultOrders();
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(seeded));
-      return seeded;
+      ORDERS_CACHE = defaultOrders();
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(ORDERS_CACHE));
+    } else {
+      const parsed = JSON.parse(raw);
+      ORDERS_CACHE = Array.isArray(parsed) ? parsed : [];
     }
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (e) { return []; }
-};
-const saveOrders = list => { try { localStorage.setItem(ORDERS_KEY, JSON.stringify(list)); } catch (e) {} };
+  } catch (e) { ORDERS_CACHE = []; }
+}
+seedOrdersCache();
+
+async function syncOrdersFromDB() {
+  if (!window.BSDB || !BSDB.enabled) return;
+  const res = await BSDB.fetchOrders();
+  if (res.ok) {
+    ORDERS_CACHE = res.data;
+    try { localStorage.setItem(ORDERS_KEY, JSON.stringify(ORDERS_CACHE)); } catch (e) {}
+    if (document.getElementById('timeSlots')) renderSlots();
+    if (document.getElementById('orderSummary')) renderSummary();
+  }
+}
 
 /* Очередь отзывов на модерации: посетители отправляют их через форму на сайте,
    админка показывает и публикует (админка читает тот же ключ). Статусы:
@@ -491,58 +508,43 @@ function initReviewForm() {
 
   $$('.rv-stars input').forEach(inp => inp.addEventListener('change', updateRvStars));
 
-  $('#reviewForm').addEventListener('submit', e => {
+  $('#reviewForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const name = $('#rvName').value.trim();
-    const text = $('#rvText').value.trim();
-    const rating = +(document.querySelector('.rv-stars input:checked') || {}).value || 5;
-    const err = $('#rvError');
-
-    if (name.length < 2) {
-      err.textContent = 'Напишите, как к вам обращаться.';
-      err.classList.add('show');
-      $('#rvName').focus();
-      return;
-    }
-    if (text.length < 10) {
-      err.textContent = 'Расскажите чуть подробнее — хотя бы пару предложений.';
-      err.classList.add('show');
-      $('#rvText').focus();
-      return;
-    }
     err.classList.remove('show');
+    err.textContent = '';
+    success.hidden = true;
+
+    const name = $('#rvName').value.trim();
+    const checked = document.querySelector('.rv-stars input:checked');
+    const rating = checked ? +checked.value : 5;
+    const text = $('#rvText').value.trim();
+
+    if (name.length < 2) { err.textContent = 'Укажите имя (минимум 2 символа).'; err.classList.add('show'); return; }
+    if (!text) { err.textContent = 'Напишите текст отзыва.'; err.classList.add('show'); return; }
+    if (text.length < 6) { err.textContent = 'Отзыв слишком короткий.'; err.classList.add('show'); return; }
 
     const now = new Date();
     const stamp = `${dateKey(now)}T${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-    const success = $('#rvSuccess');
 
     if (hasProfanity(name, text)) {
-      // автопроверка не пропустила: отзыв уходит в «отклонённые» админки
       const queue = getReviewQueue();
-      queue.push({
-        id: 'rv_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        createdAt: stamp,
-        name,
-        rating,
-        master: $('#rvMaster').value,
-        text,
-        status: 'rejected',
-        auto: true,
-        reason: 'Автопроверка: нецензурная лексика'
-      });
+      queue.push({ id: 'rv_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), createdAt: stamp, name, rating, master: $('#rvMaster').value, text, status: 'rejected', auto: true, reason: 'Автопроверка: нецензурная лексика' });
       saveReviewQueue(queue);
       success.textContent = 'Отзыв не прошёл автоматическую проверку. Попробуйте сформулировать без грубостей.';
     } else {
-      // чистый отзыв публикуется сразу: и хорошие, и средние оценки
       const rec = { name, rating, master: $('#rvMaster').value, text, date: dateKey(now) };
       DATA.settings.reviewFlow = true;
-      DATA.reviews.unshift(rec);
-      saveData(rec);
-      renderReviews();
-      success.textContent = 'Спасибо! Отзыв уже на сайте — его видят другие гости.';
+      if (window.BSDB && BSDB.enabled) {
+        success.textContent = 'Отправляем отзыв...';
+        const res = await BSDB.addReview(rec);
+        if (res.ok) { DATA.reviews.unshift(rec); saveData(); renderReviews(); success.textContent = 'Спасибо! Отзыв сохранён в общей базе и виден всем.'; }
+        else { success.textContent = 'Не удалось сохранить отзыв в базу. Проверьте Supabase/RLS.'; }
+      } else {
+        DATA.reviews.unshift(rec); saveData(); renderReviews(); success.textContent = 'Спасибо! Отзыв сохранён локально (Supabase не подключён).';
+      }
     }
 
-    $('#reviewForm').hidden = true;
+    form.hidden = true;
     success.hidden = false;
   });
 }
@@ -732,7 +734,7 @@ function orderText(o) {
   ].filter(Boolean).join('\n');
 }
 
-function submitOrder(e) {
+async function submitOrder(e) {
   e.preventDefault();
   const err = $('#formError');
   err.textContent = '';
@@ -745,8 +747,6 @@ function submitOrder(e) {
   if (!current.service) return showError('Выберите услугу.');
   if (!current.date || !current.time) return showError('Выберите дату и время в календаре.');
 
-  // Клиент мог держать форму открытой: слот, который был свободен при выборе,
-  // к моменту отправки уже мог занять кто-то другой. Перепроверяем.
   const dur = serviceDur(current.service);
   if (!isFree(current.date, current.master, toMin(current.time), dur)) {
     current.time = null;
@@ -760,11 +760,12 @@ function submitOrder(e) {
   if (!phoneIsComplete(phone)) { $('#clientPhone').focus(); return showError('Укажите телефон полностью — например, +7 (900) 123-45-67.'); }
   if (!$('#clientAgree').checked) return showError('Отметьте согласие на обработку персональных данных.');
 
+  const masterId = current.master === 'any' ? firstFreeMaster() : current.master;
   const order = {
     id: 'BS-' + Date.now().toString(36).toUpperCase(),
     createdAt: new Date().toISOString(),
     service: current.service,
-    master: current.master,
+    master: masterId || current.master,
     date: current.date,
     time: current.time,
     name, phone, comment,
@@ -772,15 +773,33 @@ function submitOrder(e) {
     delivered: false
   };
 
-  const list = getOrders();
-  list.unshift(order);
-  saveOrders(list);
+  const saveBtn = $('#orderForm button[type="submit"]');
+  if (window.BSDB && BSDB.enabled) {
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Сохраняем...'; }
+    const res = await BSDB.addOrder(order);
+    if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Отправить заявку'; }
+    if (!res.ok) {
+      if (res.conflict) {
+        current.time = null;
+        await syncOrdersFromDB();
+        renderCalendar(); renderSlots(); gotoStep(3);
+        return showError('Это время только что заняли. Выберите другое — календарь обновлён.');
+      }
+      return showError('Не удалось сохранить запись в общую базу. Проверьте Supabase/RLS.');
+    }
+    await syncOrdersFromDB();
+  } else {
+    const list = getOrders();
+    list.unshift(order);
+    saveOrders(list);
+  }
+
   rememberClient(order.name, order.phone);
 
   const s = DATA.settings;
   $('#doneVk').href = s.vk;
   $('#doneMax').href = s.max;
-  $('#doneText').textContent = `${order.name}, записали на ${formatDateLong(order.date)} в ${order.time}. Номер заявки — ${order.id}. Напишите администратору, и мы окончательно забронируем время.`;
+  $('#doneText').textContent = `${order.name}, записали на ${formatDateLong(order.date)} в ${order.time}. Номер заявки — ${order.id}. Заявка сохранена в общей базе.`;
 
   goToPanel('done');
   deliverToTelegram(order);
@@ -1231,4 +1250,21 @@ function closeLightbox() {
   closeModal($('#lightbox'));
 }
 
-document.addEventListener('DOMContentLoaded', init);
+async function syncSharedFromDB() {
+  if (!window.BSDB || !BSDB.enabled) return;
+  const [ordersRes, reviewsRes] = await Promise.all([BSDB.fetchOrders(), BSDB.fetchReviews()]);
+  if (ordersRes.ok) {
+    ORDERS_CACHE = ordersRes.data;
+    try { localStorage.setItem(ORDERS_KEY, JSON.stringify(ORDERS_CACHE)); } catch (e) {}
+  }
+  if (reviewsRes.ok) {
+    DATA.settings.reviewFlow = true;
+    DATA.reviews = reviewsRes.data;
+    saveData();
+  }
+  renderReviews();
+  if (document.getElementById('timeSlots')) renderSlots();
+  if (document.getElementById('orderSummary')) renderSummary();
+}
+
+document.addEventListener('DOMContentLoaded', async () => { init(); await syncSharedFromDB(); });

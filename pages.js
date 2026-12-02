@@ -251,42 +251,44 @@
   /* ======================================================================
      АКЦИИ — пять предложений
      ====================================================================== */
-  var USED_OFFERS_KEY = 'beautySpaceUsedOffers';
-  function getUsedOffers() {
-    try { var v = JSON.parse(localStorage.getItem(USED_OFFERS_KEY)); return Array.isArray(v) ? v : []; }
-    catch (e) { return []; }
-  }
-  function markOfferUsed(title) {
-    var used = getUsedOffers();
-    if (used.indexOf(title) === -1) { used.push(title); try { localStorage.setItem(USED_OFFERS_KEY, JSON.stringify(used)); } catch (e) {} }
-  }
-
   function renderOffers() {
-    var used = getUsedOffers();
-    var active = (DATA.offers || []).filter(function (o) { return used.indexOf(o.title) === -1; });
-    var cards = active.map(function (o) {
-      return '<article class="offer-card" data-offer="' + esc(o.title) + '">' +
-        '<span class="tag">' + esc(o.tag || 'АКЦИЯ') + '</span>' +
-        '<h2>' + esc(o.title) + '</h2>' +
-        '<p>' + esc(o.text || '') + '</p>' +
-        '<div class="offer-actions"><a class="btn btn-ghost" href="' + bookingUrl() + '">Записаться</a>' +
-        '<button type="button" class="btn btn-primary js-use-offer" data-offer="' + esc(o.title) + '">Использовать акцию</button></div>' +
-        '</article>';
-    }).join('');
-
-    root.innerHTML = hero('Акции', 'Действующие предложения студии. Отмеченная акция скрывается из списка.', 'Акции') +
-      '<section class="page-section"><div class="container">' +
-        '<h2>Сейчас действует</h2>' +
-        '<p class="page-lead">Нажмите «Использовать акцию», когда воспользовались предложением — оно исчезнет из вашего списка. Для общей онлайн-базы для всех пользователей нужен сервер/БД.</p>' +
-        (cards ? '<div class="card-grid">' + cards + '</div>' : '<p class="page-lead">Сейчас нет активных акций. Все отмеченные предложения уже использованы в этом браузере.</p>') +
-        '</div></section>';
-
-    $all('.js-use-offer').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        markOfferUsed(btn.getAttribute('data-offer') || '');
-        renderOffers();
+    var offers = DATA.offers || [];
+    var renderWith = function (used) {
+      var active = offers.filter(function (o) { return used.indexOf(o.title) === -1; });
+      var cards = active.map(function (o) {
+        return '<article class="offer-card">' +
+          '<span class="tag">' + esc(o.tag || 'АКЦИЯ') + '</span>' +
+          '<h2>' + esc(o.title) + '</h2>' +
+          '<p>' + esc(o.text || '') + '</p>' +
+          '<div class="offer-actions"><a class="btn btn-ghost" href="' + bookingUrl() + '">Записаться</a>' +
+          '<button type="button" class="btn btn-primary js-use-offer" data-offer="' + esc(o.title) + '">Использовать акцию</button></div>' +
+          '</article>';
+      }).join('');
+      root.innerHTML = hero('Акции', 'Предложения студии. Использованная вами акция скрывается только для вас.', 'Акции') +
+        '<section class="page-section"><div class="container">' +
+          '<h2>Сейчас действует</h2>' +
+          '<p class="page-lead">Акции хранятся в общей базе. Нажатие «Использовать акцию» скрывает её только для этого браузера/клиента.</p>' +
+          (cards ? '<div class="card-grid">' + cards + '</div>' : '<p class="page-lead">На этом устройстве вы уже отметили все акции как использованные.</p>') +
+          '</div></section>';
+      $all('.js-use-offer').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          var title = btn.getAttribute('data-offer') || '';
+          btn.disabled = true;
+          if (window.BSDB && BSDB.enabled) await BSDB.addOfferUse(title);
+          else { try { var k='beautySpaceUsedOffers', v=JSON.parse(localStorage.getItem(k)||'[]'); if(v.indexOf(title)===-1){v.push(title); localStorage.setItem(k,JSON.stringify(v));} } catch(e){} }
+          renderOffers();
+        });
       });
-    });
+    };
+
+    if (window.BSDB && BSDB.enabled) {
+      root.innerHTML = hero('Акции', 'Загружаем...', 'Акции') + '<section class="page-section"><div class="container"><p class="page-lead">Загрузка...</p></div></section>';
+      BSDB.fetchOfferUses().then(function (res) { renderWith(res.ok ? res.data : []); });
+      return;
+    }
+    var localUsed = [];
+    try { localUsed = JSON.parse(localStorage.getItem('beautySpaceUsedOffers') || '[]'); if (!Array.isArray(localUsed)) localUsed = []; } catch (e) {}
+    renderWith(localUsed);
   }
 
   /* ======================================================================
