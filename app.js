@@ -464,11 +464,11 @@ function closeReviewModal() {
   updateRvStars();
 }
 
-/** подсветка выбранных звёзд: поле в DOM идёт от 5 к 1, зажигаются все с data-v не меньше оценки */
+/** подсветка звёзд: CSS обрабатывает checked/hover, JS держит .on для совместимости */
 function updateRvStars() {
   const checked = document.querySelector('.rv-stars input:checked');
   const val = checked ? +checked.value : 5;
-  $$('.rv-stars label').forEach(l => l.classList.toggle('on', +l.dataset.v >= val));
+  $$('.rv-stars label').forEach(l => l.classList.toggle('on', +l.dataset.v <= val));
 }
 
 function initReviewForm() {
