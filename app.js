@@ -69,7 +69,32 @@ function loadData() {
 
 let DATA = loadData();
 
-const getOrders = () => { try { return JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; } catch (e) { return []; } };
+function defaultOrders() {
+  const base = startOfDay(new Date());
+  const d1 = dateKey(addDays(base, 1));
+  const d2 = dateKey(addDays(base, 2));
+  const d3 = dateKey(addDays(base, 4));
+  return [
+    { id: 'ord_seed_1', service: 'man-coat',   master: 'alina',  date: d1, time: '11:00', name: 'Анна К.',     phone: '+7 (914) 300-11-22', comment: 'Хочу нюдовый оттенок',              status: 'new',       createdAt: dateKey(addDays(base, -1)) + 'T12:10' },
+    { id: 'ord_seed_2', service: 'pedi',       master: 'maria',  date: d1, time: '14:00', name: 'Екатерина М.', phone: '+7 (984) 155-44-33', comment: '',                                  status: 'confirmed', createdAt: dateKey(addDays(base, -2)) + 'T15:40' },
+    { id: 'ord_seed_3', service: 'hair-cut',   master: 'elena',  date: d2, time: '12:00', name: 'Ольга С.',    phone: '+7 (914) 700-88-19', comment: 'Стрижка и лёгкая укладка',          status: 'new',       createdAt: dateKey(addDays(base, -1)) + 'T09:25' },
+    { id: 'ord_seed_4', service: 'brows',      master: 'daria',  date: d2, time: '16:00', name: 'Марина В.',   phone: '+7 (924) 210-03-77', comment: '',                                  status: 'confirmed', createdAt: dateKey(addDays(base, -3)) + 'T18:05' },
+    { id: 'ord_seed_5', service: 'face-massage', master: 'irina', date: d3, time: '13:00', name: 'Дарья Л.',   phone: '+7 (914) 555-60-41', comment: 'Первый раз, нужна консультация',    status: 'new',       createdAt: dateKey(base) + 'T10:00' }
+  ];
+}
+
+const getOrders = () => {
+  try {
+    const raw = localStorage.getItem(ORDERS_KEY);
+    if (raw === null) {
+      const seeded = defaultOrders();
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(seeded));
+      return seeded;
+    }
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) { return []; }
+};
 const saveOrders = list => { try { localStorage.setItem(ORDERS_KEY, JSON.stringify(list)); } catch (e) {} };
 
 /* Очередь отзывов на модерации: посетители отправляют их через форму на сайте,
@@ -634,19 +659,28 @@ function renderSlots() {
 
   wrap.classList.remove('is-empty');
   $('#slotsFor').textContent = `, ${formatDateLong(current.date)}`;
-  const free = freeSlotsFor(current.date, current.master);
+  const dur = serviceDur(current.service);
+  const slots = candidateSlots(parseKey(current.date), dur);
+  const free = slots.filter(t => isFree(current.date, current.master, t, dur));
 
-  if (!free.length) {
-    box.innerHTML = '<p class="slots-hint">На эту дату всё занято. Выбери другой день или мастера.</p>';
+  if (!slots.length) {
+    box.innerHTML = '<p class="slots-hint">На эту дату запись недоступна. Выбери другой день.</p>';
     $('#toContacts').disabled = true;
     return;
   }
 
-  box.innerHTML = free.map(t =>
-    `<button type="button" class="slot ${current.time === toClock(t) ? 'selected' : ''}" data-time="${toClock(t)}">${toClock(t)}</button>`).join('')
-    + `<p class="slots-hint small">Длительность визита ${serviceDur(current.service)} мин, ${esc(masterName)}</p>`;
+  box.innerHTML = slots.map(t => {
+    const clock = toClock(t);
+    const busy = !isFree(current.date, current.master, t, dur);
+    const selected = !busy && current.time === clock;
+    if (busy) {
+      return `<button type="button" class="slot busy" disabled aria-disabled="true" title="Это время уже занято">${clock}<span class="slot-badge">занято</span></button>`;
+    }
+    return `<button type="button" class="slot ${selected ? 'selected' : ''}" data-time="${clock}">${clock}</button>`;
+  }).join('')
+    + `<p class="slots-hint small">${free.length ? `Свободно ${free.length} из ${slots.length}` : 'Свободных окон нет'} · длительность ${dur} мин, ${esc(masterName)}</p>`;
 
-  $$('#timeSlots .slot').forEach(btn => btn.addEventListener('click', () => {
+  $$('#timeSlots .slot:not([disabled])').forEach(btn => btn.addEventListener('click', () => {
     current.time = btn.dataset.time;
     $$('#timeSlots .slot').forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
@@ -654,6 +688,9 @@ function renderSlots() {
     renderSummary();
   }));
 
+  if (current.time && !free.some(t => toClock(t) === current.time)) {
+    current.time = '';
+  }
   $('#toContacts').disabled = !current.time;
   renderSummary();
 }
