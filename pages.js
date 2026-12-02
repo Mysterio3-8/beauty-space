@@ -251,22 +251,42 @@
   /* ======================================================================
      АКЦИИ — пять предложений
      ====================================================================== */
+  var USED_OFFERS_KEY = 'beautySpaceUsedOffers';
+  function getUsedOffers() {
+    try { var v = JSON.parse(localStorage.getItem(USED_OFFERS_KEY)); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function markOfferUsed(title) {
+    var used = getUsedOffers();
+    if (used.indexOf(title) === -1) { used.push(title); try { localStorage.setItem(USED_OFFERS_KEY, JSON.stringify(used)); } catch (e) {} }
+  }
+
   function renderOffers() {
-    var cards = (DATA.offers || []).map(function (o) {
-      return '<article class="offer-card">' +
+    var used = getUsedOffers();
+    var active = (DATA.offers || []).filter(function (o) { return used.indexOf(o.title) === -1; });
+    var cards = active.map(function (o) {
+      return '<article class="offer-card" data-offer="' + esc(o.title) + '">' +
         '<span class="tag">' + esc(o.tag || 'АКЦИЯ') + '</span>' +
         '<h2>' + esc(o.title) + '</h2>' +
         '<p>' + esc(o.text || '') + '</p>' +
-        '<a class="btn btn-ghost" href="' + bookingUrl() + '">Воспользоваться</a>' +
+        '<div class="offer-actions"><a class="btn btn-ghost" href="' + bookingUrl() + '">Записаться</a>' +
+        '<button type="button" class="btn btn-primary js-use-offer" data-offer="' + esc(o.title) + '">Использовать акцию</button></div>' +
         '</article>';
     }).join('');
 
-    root.innerHTML = hero('Акции', 'Пять действующих предложений. Уточните детали при записи — мы подскажем, какая акция подходит именно вам.', 'Акции') +
+    root.innerHTML = hero('Акции', 'Действующие предложения студии. Отмеченная акция скрывается из списка.', 'Акции') +
       '<section class="page-section"><div class="container">' +
         '<h2>Сейчас действует</h2>' +
-        '<p class="page-lead">Акции можно сочетать с записью онлайн. Если сомневаетесь в выборе, начните с консультации — она поможет не потратиться лишний раз.</p>' +
-        '<div class="card-grid">' + cards + '</div>' +
+        '<p class="page-lead">Нажмите «Использовать акцию», когда воспользовались предложением — оно исчезнет из вашего списка. Для общей онлайн-базы для всех пользователей нужен сервер/БД.</p>' +
+        (cards ? '<div class="card-grid">' + cards + '</div>' : '<p class="page-lead">Сейчас нет активных акций. Все отмеченные предложения уже использованы в этом браузере.</p>') +
         '</div></section>';
+
+    $all('.js-use-offer').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        markOfferUsed(btn.getAttribute('data-offer') || '');
+        renderOffers();
+      });
+    });
   }
 
   /* ======================================================================
